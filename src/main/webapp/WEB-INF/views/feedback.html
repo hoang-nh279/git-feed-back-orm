@@ -1,0 +1,29 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<img id="img-of-the-day">
+
+<form th:action="@{/feedbacks}" method="post" th:object="${newFeedback}">
+    <label>Rating: <input type="number" th:field="*{rating}" min="1" max="5"></label><br>
+    <label>Author: <input type="text" th:field="*{author}"></label><br>
+    <label>Feedback:</label><br>
+    <textarea th:field="*{content}"></textarea><br>
+    <button type="submit">Comment</button>
+</form>
+
+<div th:each="fb : ${feedbacks}">
+    <p>+<span th:text="${fb.rating}"></span> <b th:text="${fb.content}"></b></p>
+    <p><span th:text="${fb.likes}"></span> likes
+    <form th:action="@{'/feedbacks/' + ${fb.id} + '/like'}" method="post">
+        <button type="submit">Like</button>
+    </form>
+    </p>
+</div>
+
+<script>
+    let query = 'https://api.nasa.gov/planetary/apod?api_key=YOUR_KEY';
+    fetch(query)
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("img-of-the-day").src = data.url;
+        });
+</script>
